@@ -1,0 +1,65 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { signOut } from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import MenuAdmin from "./MenuAdmin";
+import LocationsAdmin from "./LocationsAdmin";
+import ReviewsAdmin from "./ReviewsAdmin";
+import { btnGhost } from "./ui";
+
+type Tab = "menu" | "locations" | "reviews";
+
+const TABS: { key: Tab; label: string }[] = [
+  { key: "menu", label: "Меню" },
+  { key: "locations", label: "Адреса" },
+  { key: "reviews", label: "Отзывы" },
+];
+
+export default function AdminPanel({ email }: { email: string }) {
+  const [tab, setTab] = useState<Tab>("menu");
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-8">
+      <header className="mb-8 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="font-display text-2xl font-bold">Админка</h1>
+          <p className="text-sm text-espresso/70">{email}</p>
+        </div>
+        <div className="flex gap-2">
+          <Link href="/" target="_blank" className={btnGhost}>
+            Открыть сайт
+          </Link>
+          <button onClick={() => signOut(auth)} className={btnGhost}>
+            Выйти
+          </button>
+        </div>
+      </header>
+
+      <div className="mb-6 flex flex-wrap gap-2">
+        {TABS.map((t) => (
+          <button
+            key={t.key}
+            onClick={() => setTab(t.key)}
+            className={`rounded-full border px-5 py-2 text-sm font-semibold transition ${
+              tab === t.key
+                ? "border-espresso bg-espresso text-cream"
+                : "border-latte hover:bg-latte/30"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "menu" && <MenuAdmin />}
+      {tab === "locations" && <LocationsAdmin />}
+      {tab === "reviews" && <ReviewsAdmin />}
+
+      <p className="mt-10 text-xs text-espresso/60">
+        Изменения на сайте появляются в течение минуты.
+      </p>
+    </div>
+  );
+}
