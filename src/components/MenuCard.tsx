@@ -15,7 +15,7 @@ export default function MenuCard({ item }: { item: MenuItem }) {
   const hasChoice = item.sizes.length > 1;
 
   return (
-    <li className="group flex flex-col overflow-hidden rounded-2xl border border-latte/30 bg-white/60 shadow-sm">
+    <li className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-latte/30 bg-white/60 shadow-sm">
       <div className="relative aspect-square bg-latte/20">
         {item.image ? (
           <Image
@@ -35,9 +35,9 @@ export default function MenuCard({ item }: { item: MenuItem }) {
       </div>
 
       <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <h4 className="font-semibold leading-snug">{item.name}</h4>
+        <h4 className="text-sm font-semibold leading-snug sm:text-base">{item.name}</h4>
         {item.description && (
-          <p className="mt-1 text-sm text-espresso/70">{item.description}</p>
+          <p className="mt-1 text-xs text-espresso/70 sm:text-sm">{item.description}</p>
         )}
 
         {hasChoice && (
@@ -52,7 +52,7 @@ export default function MenuCard({ item }: { item: MenuItem }) {
                 type="button"
                 aria-pressed={i === sizeIndex}
                 onClick={() => setSizeIndex(i)}
-                className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
+                className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
                   i === sizeIndex
                     ? "border-espresso bg-espresso text-cream"
                     : "border-latte text-espresso hover:bg-latte/30"
@@ -65,7 +65,7 @@ export default function MenuCard({ item }: { item: MenuItem }) {
         )}
 
         {current && (
-          <p className="mt-auto pt-3 text-lg font-semibold text-caramel">
+          <p className="mt-auto pt-3 text-base font-semibold text-caramel sm:text-lg">
             {current.price} ₽
           </p>
         )}

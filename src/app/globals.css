@@ -11,4 +11,19 @@
 
 html {
   scroll-behavior: smooth;
+  /* Телефон не увеличивает шрифт сам при повороте экрана */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  /* Ничто не должно «растягивать» страницу вбок на узком экране */
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+}
+
+/* Не мигаем серым при нажатии на ссылки и кнопки на телефоне */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
 }

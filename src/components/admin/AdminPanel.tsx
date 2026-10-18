@@ -21,13 +21,13 @@ export default function AdminPanel({ email }: { email: string }) {
   const [tab, setTab] = useState<Tab>("menu");
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8">
-      <header className="mb-8 flex flex-wrap items-center justify-between gap-3">
-        <div>
+    <div className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
+        <div className="min-w-0 break-all">
           <h1 className="font-display text-2xl font-bold">Админка</h1>
           <p className="text-sm text-espresso/70">{email}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Link href="/" target="_blank" className={btnGhost}>
             Открыть сайт
           </Link>
@@ -37,12 +37,12 @@ export default function AdminPanel({ email }: { email: string }) {
         </div>
       </header>
 
-      <div className="mb-6 flex flex-wrap gap-2">
+      <div className="mb-6 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
         {TABS.map((t) => (
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
-            className={`rounded-full border px-5 py-2 text-sm font-semibold transition ${
+            className={`rounded-full border px-3 py-2.5 text-sm font-semibold transition sm:px-5 sm:py-2 ${
               tab === t.key
                 ? "border-espresso bg-espresso text-cream"
                 : "border-latte hover:bg-latte/30"

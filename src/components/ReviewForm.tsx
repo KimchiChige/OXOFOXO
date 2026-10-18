@@ -5,7 +5,7 @@ import type { Location } from "@/lib/locations";
 import { addReview } from "@/lib/reviews";
 
 const inputCls =
-  "w-full rounded-lg border border-latte bg-white px-3 py-2 text-sm outline-none focus:border-caramel";
+  "w-full min-w-0 rounded-lg border border-latte bg-white px-3 py-2.5 text-base outline-none sm:py-2 sm:text-sm focus:border-caramel";
 
 type Status = "idle" | "sending" | "done";
 
@@ -80,7 +80,7 @@ export default function ReviewForm({ locations }: { locations: Location[] }) {
 
       <div>
         <p className="mb-1 text-sm font-medium">Оценка</p>
-        <div className="flex gap-1" role="group" aria-label="Оценка">
+        <div className="flex gap-0.5" role="group" aria-label="Оценка">
           {[1, 2, 3, 4, 5].map((n) => (
             <button
               key={n}
@@ -88,7 +88,7 @@ export default function ReviewForm({ locations }: { locations: Location[] }) {
               onClick={() => setRating(n)}
               aria-label={`${n} из 5`}
               aria-pressed={n === rating}
-              className={`text-3xl leading-none transition ${
+              className={`flex h-11 w-11 items-center justify-center text-3xl leading-none transition sm:h-10 sm:w-10 ${
                 n <= rating ? "text-caramel" : "text-latte/60"
               }`}
             >
@@ -169,7 +169,7 @@ export default function ReviewForm({ locations }: { locations: Location[] }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full rounded-full bg-espresso px-5 py-3 text-sm font-semibold text-cream transition hover:bg-caramel disabled:opacity-50"
+        className="w-full rounded-full bg-espresso px-5 py-3.5 text-sm font-semibold text-cream transition hover:bg-caramel disabled:opacity-50"
       >
         {status === "sending" ? "Отправляем…" : "Отправить отзыв"}
       </button>

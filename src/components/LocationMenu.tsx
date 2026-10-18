@@ -41,7 +41,7 @@ export default function LocationMenu({ locations, menu }: Props) {
   return (
     <>
       {/* Меню */}
-      <section id="menu" className="mx-auto max-w-5xl scroll-mt-16 px-4 py-16">
+      <section id="menu" className="mx-auto max-w-5xl scroll-mt-16 px-4 py-12 sm:py-16">
         <h2 className="mb-6 text-center font-display text-3xl font-bold">
           Меню
         </h2>
@@ -57,7 +57,7 @@ export default function LocationMenu({ locations, menu }: Props) {
                 role="tab"
                 aria-selected={loc.id === active?.id}
                 onClick={() => setActiveId(loc.id)}
-                className={`rounded-full border px-5 py-2 text-sm font-semibold transition ${
+                className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition sm:px-5 sm:py-2 ${
                   loc.id === active?.id
                     ? "border-espresso bg-espresso text-cream"
                     : "border-latte text-espresso hover:bg-latte/30"
@@ -70,19 +70,19 @@ export default function LocationMenu({ locations, menu }: Props) {
         )}
 
         {active && (
-          <p className="mb-12 text-center text-espresso/70">{active.address}</p>
+          <p className="mb-8 text-center text-sm text-espresso/70 sm:mb-12 sm:text-base">{active.address}</p>
         )}
 
         {categories.length === 0 ? (
           <p className="text-center text-espresso/70">Меню скоро появится.</p>
         ) : (
-          <div className="space-y-14">
+          <div className="space-y-10 sm:space-y-14">
             {categories.map(([category, items]) => (
               <div key={category}>
-                <h3 className="mb-6 border-b border-latte pb-2 font-display text-2xl text-caramel">
+                <h3 className="mb-4 border-b border-latte pb-2 font-display text-xl text-caramel sm:mb-6 sm:text-2xl">
                   {category}
                 </h3>
-                <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+                <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 md:gap-6">
                   {items.map((item) => (
                     <MenuCard key={item.id} item={item} />
                   ))}
@@ -96,9 +96,9 @@ export default function LocationMenu({ locations, menu }: Props) {
       {/* Контакты выбранного адреса */}
       <section
         id="contacts"
-        className="mx-auto max-w-5xl scroll-mt-16 px-4 pb-16"
+        className="mx-auto max-w-5xl scroll-mt-16 px-4 pb-12 sm:pb-16"
       >
-        <h2 className="mb-10 text-center font-display text-3xl font-bold">
+        <h2 className="mb-8 text-center font-display text-3xl font-bold sm:mb-10">
           Контакты
         </h2>
 
@@ -132,7 +132,7 @@ export default function LocationMenu({ locations, menu }: Props) {
                   <p className="whitespace-pre-line text-lg">{active.hours}</p>
                 </div>
               )}
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 {site.telegram && (
                   <a
                     href={site.telegram}
@@ -162,10 +162,8 @@ export default function LocationMenu({ locations, menu }: Props) {
                   key={active.id}
                   src={active.mapSrc}
                   title={`Карта: ${active.address}`}
-                  width="100%"
-                  height="360"
                   loading="lazy"
-                  className="block"
+                  className="block h-72 w-full sm:h-[360px]"
                 />
               </div>
             )}

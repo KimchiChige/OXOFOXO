@@ -140,7 +140,7 @@ function MenuForm({ initial, locations, onCancel, onSaved }: FormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-latte/40 bg-white/70 p-5"
+      className="space-y-5 rounded-2xl border border-latte/40 bg-white/70 p-4 sm:p-5"
     >
       <h2 className="font-display text-xl font-bold">
         {initial ? "Редактирование позиции" : "Новая позиция"}
@@ -201,7 +201,7 @@ function MenuForm({ initial, locations, onCancel, onSaved }: FormProps) {
               </div>
             )}
           </div>
-          <div className="space-y-2">
+          <div className="min-w-0 space-y-2">
             <label
               className={`${btnGhost} inline-block cursor-pointer ${
                 uploading ? "opacity-50" : ""
@@ -319,7 +319,7 @@ function MenuForm({ initial, locations, onCancel, onSaved }: FormProps) {
 
       {error && <p className="text-sm text-red-700">{error}</p>}
 
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         <button
           type="submit"
           disabled={saving || uploading}
@@ -416,7 +416,7 @@ export default function MenuAdmin() {
 
   return (
     <div>
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-xl font-bold">Позиции меню</h2>
         <button onClick={() => setEditing("new")} className={btnPrimary}>
           + Добавить
@@ -434,9 +434,9 @@ export default function MenuAdmin() {
           {items.map((item) => (
             <li
               key={item.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-latte/40 bg-white/60 p-3"
+              className="flex flex-col gap-3 rounded-xl border border-latte/40 bg-white/60 p-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
             >
-              <div className="min-w-0">
+              <div className="min-w-0 break-words">
                 <p className="font-semibold">
                   {item.name}
                   {item.hidden && (
@@ -449,7 +449,7 @@ export default function MenuAdmin() {
                   {item.category} · {sizesSummary(item)} · {placesSummary(item)}
                 </p>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button onClick={() => toggleHidden(item)} className={btnGhost}>
                   {item.hidden ? "Показать" : "Скрыть"}
                 </button>

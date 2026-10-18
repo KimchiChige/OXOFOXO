@@ -35,7 +35,7 @@ export default function Reviews({
 
   return (
     <section id="reviews" className="scroll-mt-16 bg-latte/20">
-      <div className="mx-auto max-w-5xl px-4 py-16">
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
         <h2 className="mb-2 text-center font-display text-3xl font-bold">
           Отзывы
         </h2>
@@ -66,7 +66,7 @@ export default function Reviews({
               return (
                 <article
                   key={review.id}
-                  className="rounded-2xl border border-latte/30 bg-white/70 p-5"
+                  className="min-w-0 rounded-2xl border border-latte/30 bg-white/70 p-4 sm:p-5"
                 >
                   <div className="mb-2 flex items-center justify-between gap-3">
                     <p className="font-semibold">{review.name}</p>
@@ -86,7 +86,7 @@ export default function Reviews({
           </div>
         )}
 
-        <div className="mx-auto mt-12 max-w-xl rounded-2xl border border-latte/40 bg-white/70 p-5">
+        <div className="mx-auto mt-10 max-w-xl rounded-2xl border border-latte/40 bg-white/70 p-4 sm:mt-12 sm:p-5">
           <ReviewForm locations={locations} />
         </div>
       </div>

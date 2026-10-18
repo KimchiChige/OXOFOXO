@@ -84,7 +84,7 @@ export default function ReviewsAdmin() {
           <button
             key={f.key}
             onClick={() => setFilter(f.key)}
-            className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
+            className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition sm:py-2 ${
               filter === f.key
                 ? "border-espresso bg-espresso text-cream"
                 : "border-latte hover:bg-latte/30"
@@ -118,7 +118,7 @@ export default function ReviewsAdmin() {
             return (
               <li
                 key={review.id}
-                className="rounded-xl border border-latte/40 bg-white/60 p-4"
+                className="min-w-0 break-words rounded-xl border border-latte/40 bg-white/60 p-3 sm:p-4"
               >
                 <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
                   <p className="font-semibold">{review.name}</p>
