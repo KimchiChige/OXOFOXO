@@ -21,24 +21,24 @@ export default async function Home() {
       <Header />
       <main>
         {/* Главная */}
-        <section id="top" className="bg-espresso text-cream">
+        <section id="top" className="bg-taupe text-espresso">
           <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:py-32">
             <h1 className="font-display text-4xl font-bold sm:text-6xl">
               {site.name}
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-base text-latte sm:text-lg">
+            <p className="mx-auto mt-4 max-w-xl text-base text-muted sm:text-lg">
               {site.tagline}
             </p>
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
               <a
                 href="#menu"
-                className="rounded-full bg-caramel px-6 py-3 text-center font-semibold text-white transition hover:bg-latte hover:text-espresso"
+                className="rounded-full bg-espresso px-6 py-3 text-center font-semibold text-cream transition hover:bg-caramel"
               >
                 Смотреть меню
               </a>
               <a
                 href="#contacts"
-                className="rounded-full border border-latte px-6 py-3 text-center font-semibold transition hover:bg-latte hover:text-espresso"
+                className="rounded-full border border-muted px-6 py-3 text-center font-semibold transition hover:bg-cream"
               >
                 Наши адреса
               </a>
@@ -47,7 +47,7 @@ export default async function Home() {
         </section>
 
         {/* О нас */}
-        <section id="about" className="scroll-mt-16 bg-latte/20">
+        <section id="about" className="scroll-mt-16 bg-mist">
           <div className="mx-auto max-w-3xl px-4 py-12 text-center sm:py-16">
             <h2 className="mb-6 font-display text-3xl font-bold">О нас</h2>
             {site.about.map((p) => (

@@ -1,10 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #faf5ee;
-  --color-espresso: #2b1d14;
-  --color-latte: #c8a27a;
-  --color-caramel: #a86a3d;
+  /* Нейтральная палитра: фарфор, тёплый серо-бежевый и графит. */
+  --color-cream: #f6f4f1;
+  --color-espresso: #282624;
+  --color-latte: #93887e;
+  --color-caramel: #67544c;
+  --color-mist: #ebe7e2;
+  --color-taupe: #ded6cf;
+  --color-muted: #625b55;
   --font-display: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }

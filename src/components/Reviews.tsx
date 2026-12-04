@@ -34,7 +34,7 @@ export default function Reviews({
     : 0;
 
   return (
-    <section id="reviews" className="scroll-mt-16 bg-latte/20">
+    <section id="reviews" className="scroll-mt-16 bg-mist">
       <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
         <h2 className="mb-2 text-center font-display text-3xl font-bold">
           Отзывы
