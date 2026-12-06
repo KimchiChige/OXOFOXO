@@ -5,7 +5,7 @@ import type { Location } from "@/lib/locations";
 import { addReview } from "@/lib/reviews";
 
 const inputCls =
-  "w-full min-w-0 rounded-lg border border-latte bg-white px-3 py-2.5 text-base outline-none sm:py-2 sm:text-sm focus:border-caramel";
+  "w-full min-w-0 rounded-lg border border-latte bg-white px-3 py-2.5 text-base outline-none transition sm:py-2 sm:text-sm focus:border-espresso";
 
 type Status = "idle" | "sending" | "done";
 
@@ -58,13 +58,13 @@ export default function ReviewForm({ locations }: { locations: Location[] }) {
     return (
       <div className="text-center">
         <p className="text-lg font-semibold">Спасибо за отзыв!</p>
-        <p className="mt-1 text-sm text-espresso/70">
+        <p className="mt-1 text-sm text-muted">
           Он появится на сайте после проверки.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-4 rounded-full border border-latte px-5 py-2 text-sm font-semibold hover:bg-latte/30"
+          className="mt-4 rounded-lg border border-espresso px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] transition hover:bg-espresso hover:text-cream"
         >
           Написать ещё один
         </button>
@@ -74,7 +74,7 @@ export default function ReviewForm({ locations }: { locations: Location[] }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <h3 className="text-center font-display text-2xl font-bold">
+      <h3 className="text-center font-display text-2xl font-light tracking-tight">
         Оставить отзыв
       </h3>
 
@@ -89,7 +89,7 @@ export default function ReviewForm({ locations }: { locations: Location[] }) {
               aria-label={`${n} из 5`}
               aria-pressed={n === rating}
               className={`flex h-11 w-11 items-center justify-center text-3xl leading-none transition sm:h-10 sm:w-10 ${
-                n <= rating ? "text-caramel" : "text-latte/60"
+                n <= rating ? "text-espresso" : "text-latte/70"
               }`}
             >
               ★
@@ -169,12 +169,12 @@ export default function ReviewForm({ locations }: { locations: Location[] }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full rounded-full bg-espresso px-5 py-3.5 text-sm font-semibold text-cream transition hover:bg-caramel disabled:opacity-50"
+        className="w-full rounded-lg bg-espresso px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-cream transition hover:bg-caramel disabled:opacity-50"
       >
         {status === "sending" ? "Отправляем…" : "Отправить отзыв"}
       </button>
 
-      <p className="text-center text-xs text-espresso/60">
+      <p className="text-center text-xs text-muted">
         Отправляя отзыв, вы соглашаетесь на публикацию имени и текста на сайте
         после проверки.
       </p>

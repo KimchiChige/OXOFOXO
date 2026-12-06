@@ -1,6 +1,7 @@
 import type { Location } from "@/lib/locations";
 import type { Review } from "@/lib/reviews";
 import ReviewForm from "./ReviewForm";
+import Reveal from "@/components/Reveal";
 
 const MAX_SHOWN = 12;
 
@@ -14,7 +15,7 @@ function plural(n: number) {
 
 function Stars({ value }: { value: number }) {
   return (
-    <span className="whitespace-nowrap text-caramel" aria-label={`${value} из 5`}>
+    <span className="whitespace-nowrap text-espresso" aria-label={`${value} из 5`}>
       {"★".repeat(value)}
       <span className="text-latte/60">{"★".repeat(5 - value)}</span>
     </span>
@@ -34,21 +35,22 @@ export default function Reviews({
     : 0;
 
   return (
-    <section id="reviews" className="scroll-mt-16 bg-mist">
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
-        <h2 className="mb-2 text-center font-display text-3xl font-bold">
+    <section id="reviews" className="scroll-mt-16 bg-cream">
+      <Reveal className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <p className="eyebrow mb-4 text-center">Гости о нас</p>
+        <h2 className="mb-4 text-center font-display text-3xl font-light tracking-tight sm:text-5xl">
           Отзывы
         </h2>
 
         {count > 0 && (
-          <p className="mb-10 text-center text-espresso/70">
-            <span className="text-caramel">★</span>{" "}
+          <p className="mb-12 text-center text-sm text-muted">
+            <span className="text-espresso">★</span>{" "}
             {average.toFixed(1).replace(".", ",")} · {count} {plural(count)}
           </p>
         )}
 
         {count === 0 ? (
-          <p className="mb-10 text-center text-espresso/70">
+          <p className="mb-12 text-center text-muted">
             Пока нет отзывов. Станьте первым!
           </p>
         ) : (
@@ -66,17 +68,17 @@ export default function Reviews({
               return (
                 <article
                   key={review.id}
-                  className="min-w-0 rounded-2xl border border-latte/30 bg-white/70 p-4 sm:p-5"
+                  className="min-w-0 rounded-2xl border border-latte/60 bg-white p-5 sm:p-6"
                 >
                   <div className="mb-2 flex items-center justify-between gap-3">
-                    <p className="font-semibold">{review.name}</p>
+                    <p className="text-sm font-semibold">{review.name}</p>
                     <Stars value={review.rating} />
                   </div>
-                  <p className="whitespace-pre-line leading-relaxed">
+                  <p className="whitespace-pre-line text-sm leading-relaxed sm:text-base">
                     {review.text}
                   </p>
                   {(place || date) && (
-                    <p className="mt-3 text-xs text-espresso/60">
+                    <p className="mt-4 text-xs text-muted">
                       {[place?.name, date].filter(Boolean).join(" · ")}
                     </p>
                   )}
@@ -86,10 +88,10 @@ export default function Reviews({
           </div>
         )}
 
-        <div className="mx-auto mt-10 max-w-xl rounded-2xl border border-latte/40 bg-white/70 p-4 sm:mt-12 sm:p-5">
+        <div className="mx-auto mt-12 max-w-xl rounded-2xl border border-latte/60 bg-white p-5 sm:mt-16 sm:p-8">
           <ReviewForm locations={locations} />
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

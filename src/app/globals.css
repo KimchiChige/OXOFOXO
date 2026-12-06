@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Нейтральная палитра: фарфор, тёплый серо-бежевый и графит. */
-  --color-cream: #f6f4f1;
-  --color-espresso: #282624;
-  --color-latte: #93887e;
-  --color-caramel: #67544c;
-  --color-mist: #ebe7e2;
-  --color-taupe: #ded6cf;
-  --color-muted: #625b55;
-  --font-display: var(--font-playfair), Georgia, serif;
+  /* Холодная палитра: белёсый серо-голубой, графит, стальные линии.
+     Названия токенов сохранены, чтобы не ломать остальные компоненты. */
+  --color-cream: #f5f6f7; /* фон страницы */
+  --color-espresso: #111315; /* основной текст и тёмные кнопки */
+  --color-latte: #b4b9be; /* линии и рамки */
+  --color-caramel: #3d444b; /* акцент, hover */
+  --color-mist: #eceef0; /* вторичный фон секций */
+  --color-taupe: #e3e6e9; /* фон hero */
+  --color-muted: #5b626a; /* второстепенный текст */
+  --font-display: var(--font-display-src), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
@@ -30,4 +31,45 @@ body {
 a,
 button {
   -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #111315;
+  color: #f5f6f7;
+}
+
+/* Мелкая подпись над заголовками и в карточках */
+.eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Полоса прокрутки галереи не нужна */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Плавное появление блоков при прокрутке (компонент Reveal, только ПК).
+   Скорость: 0.8s. Сдвиг: 24px. Быстрее/спокойнее — меняй эти два числа. */
+[data-reveal] {
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

@@ -31,12 +31,14 @@ export async function POST(request: Request) {
     return fail("Файл пустой или больше 10 МБ.", 400);
   }
 
+  const wide = formData.get("shape") === "wide";
+
   let output: Buffer;
   try {
     const input = Buffer.from(await file.arrayBuffer());
     output = await sharp(input, { limitInputPixels: 50_000_000 })
       .rotate()
-      .resize(800, 800, { fit: "cover" })
+      .resize(wide ? 1200 : 800, wide ? 900 : 800, { fit: "cover" })
       .webp({ quality: 80 })
       .toBuffer();
   } catch {

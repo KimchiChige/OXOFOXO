@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 
@@ -8,15 +8,15 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const playfair = Playfair_Display({
+const display = Inter_Tight({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-playfair",
+  variable: "--font-display-src",
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f6f4f1",
+  themeColor: "#f5f6f7",
 };
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <body
-        className={`${inter.variable} ${playfair.variable} bg-cream font-sans text-espresso antialiased`}
+        className={`${inter.variable} ${display.variable} bg-cream font-sans text-espresso antialiased`}
       >
         {children}
       </body>

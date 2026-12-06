@@ -77,17 +77,17 @@ export default function ReviewsAdmin() {
 
   return (
     <div>
-      <h2 className="mb-4 font-display text-xl font-bold">Отзывы</h2>
+      <h2 className="mb-4 font-display text-xl font-semibold tracking-tight">Отзывы</h2>
 
       <div className="mb-5 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
           <button
             key={f.key}
             onClick={() => setFilter(f.key)}
-            className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition sm:py-2 ${
+            className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition sm:py-2 ${
               filter === f.key
                 ? "border-espresso bg-espresso text-cream"
-                : "border-latte hover:bg-latte/30"
+                : "border-latte hover:border-espresso"
             }`}
           >
             {f.label} ({counts[f.key]})
@@ -98,9 +98,9 @@ export default function ReviewsAdmin() {
       {error && <p className="mb-3 text-sm text-red-700">{error}</p>}
 
       {loading ? (
-        <p className="text-espresso/70">Загрузка…</p>
+        <p className="text-muted">Загрузка…</p>
       ) : visible.length === 0 ? (
-        <p className="text-espresso/70">Здесь пока пусто.</p>
+        <p className="text-muted">Здесь пока пусто.</p>
       ) : (
         <ul className="space-y-3">
           {visible.map((review) => {
@@ -118,11 +118,11 @@ export default function ReviewsAdmin() {
             return (
               <li
                 key={review.id}
-                className="min-w-0 break-words rounded-xl border border-latte/40 bg-white/60 p-3 sm:p-4"
+                className="min-w-0 wrap-break-word rounded-xl border border-latte/60 bg-white p-3 sm:p-4"
               >
                 <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
                   <p className="font-semibold">{review.name}</p>
-                  <span className="whitespace-nowrap text-caramel">
+                  <span className="whitespace-nowrap text-espresso">
                     {"★".repeat(review.rating)}
                     <span className="text-latte/60">
                       {"★".repeat(5 - review.rating)}
@@ -130,7 +130,7 @@ export default function ReviewsAdmin() {
                   </span>
                 </div>
                 <p className="whitespace-pre-line">{review.text}</p>
-                <p className="mt-2 text-xs text-espresso/60">
+                <p className="mt-2 text-xs text-muted">
                   {[place ? `${place.name}: ${place.address}` : "Адрес не указан", date]
                     .filter(Boolean)
                     .join(" · ")}

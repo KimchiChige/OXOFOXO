@@ -7,7 +7,6 @@ import {
   type FormEvent,
 } from "react";
 import Image from "next/image";
-import { getLocations, type Location } from "@/lib/locations";
 import {
   addMenuItem,
   deleteMenuItem,
@@ -27,20 +26,16 @@ interface SizeRow {
 
 interface FormProps {
   initial: MenuItem | null;
-  locations: Location[];
   onCancel: () => void;
   onSaved: () => void;
 }
 
-function MenuForm({ initial, locations, onCancel, onSaved }: FormProps) {
+function MenuForm({ initial, onCancel, onSaved }: FormProps) {
   const [name, setName] = useState(initial?.name ?? "");
   const [description, setDescription] = useState(initial?.description ?? "");
   const [category, setCategory] = useState(initial?.category ?? "");
   const [image, setImage] = useState(initial?.image ?? "");
   const [hidden, setHidden] = useState(initial?.hidden ?? false);
-  const [locationIds, setLocationIds] = useState<string[]>(
-    initial?.locationIds ?? [],
-  );
   const [sizes, setSizes] = useState<SizeRow[]>(
     initial && initial.sizes.length > 0
       ? initial.sizes.map((s) => ({ volume: s.volume, price: String(s.price) }))
@@ -54,12 +49,6 @@ function MenuForm({ initial, locations, onCancel, onSaved }: FormProps) {
   function updateSize(index: number, patch: Partial<SizeRow>) {
     setSizes((prev) =>
       prev.map((row, i) => (i === index ? { ...row, ...patch } : row)),
-    );
-  }
-
-  function toggleLocation(id: string) {
-    setLocationIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
   }
 
@@ -120,7 +109,8 @@ function MenuForm({ initial, locations, onCancel, onSaved }: FormProps) {
       image,
       hidden,
       sizes: cleanSizes,
-      locationIds,
+      // Меню общее для всех точек, привязка к адресам больше не используется
+      locationIds: [],
     };
 
     setSaving(true);
@@ -140,9 +130,9 @@ function MenuForm({ initial, locations, onCancel, onSaved }: FormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-latte/40 bg-white/70 p-4 sm:p-5"
+      className="space-y-5 rounded-2xl border border-latte/60 bg-white p-4 sm:p-5"
     >
-      <h2 className="font-display text-xl font-bold">
+      <h2 className="font-display text-xl font-semibold tracking-tight">
         {initial ? "Редактирование позиции" : "Новая позиция"}
       </h2>
 
@@ -185,7 +175,7 @@ function MenuForm({ initial, locations, onCancel, onSaved }: FormProps) {
       <div>
         <label className={labelCls}>Фото</label>
         <div className="flex items-center gap-4">
-          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-latte/40 bg-latte/20">
+          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-latte/60 bg-mist">
             {image ? (
               <Image
                 src={image}
@@ -231,7 +221,7 @@ function MenuForm({ initial, locations, onCancel, onSaved }: FormProps) {
             )}
           </div>
         </div>
-        <p className="mt-1 text-xs text-espresso/60">
+        <p className="mt-1 text-xs text-muted">
           Фото автоматически обрезается до квадрата и сжимается. Нажмите
           «Сохранить», чтобы применить.
         </p>
@@ -242,7 +232,7 @@ function MenuForm({ initial, locations, onCancel, onSaved }: FormProps) {
 
       <div>
         <label className={labelCls}>Объёмы и цены</label>
-        <p className="mb-2 text-xs text-espresso/60">
+        <p className="mb-2 text-xs text-muted">
           Объём в литрах (например 0.3). Если у позиции одна цена, оставьте
           объём пустым.
         </p>
@@ -286,28 +276,6 @@ function MenuForm({ initial, locations, onCancel, onSaved }: FormProps) {
         </button>
       </div>
 
-      {locations.length > 0 && (
-        <fieldset>
-          <legend className={labelCls}>Доступно на адресах</legend>
-          <p className="mb-2 text-xs text-espresso/60">
-            Ничего не выбрано = позиция показывается на всех адресах (для
-            классики и айс). Для авторских отметьте нужные адреса.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            {locations.map((loc) => (
-              <label key={loc.id} className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={locationIds.includes(loc.id)}
-                  onChange={() => toggleLocation(loc.id)}
-                />
-                {loc.name}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
       <label className="flex items-center gap-2 text-sm">
         <input
           type="checkbox"
@@ -337,7 +305,6 @@ function MenuForm({ initial, locations, onCancel, onSaved }: FormProps) {
 
 export default function MenuAdmin() {
   const [items, setItems] = useState<MenuItem[]>([]);
-  const [locations, setLocations] = useState<Location[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [editing, setEditing] = useState<MenuItem | "new" | null>(null);
@@ -347,11 +314,10 @@ export default function MenuAdmin() {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([getMenu(), getLocations()])
-      .then(([m, l]) => {
+    getMenu()
+      .then((m) => {
         if (cancelled) return;
         setItems(m);
-        setLocations(l);
         setError("");
       })
       .catch(() => {
@@ -392,19 +358,11 @@ export default function MenuAdmin() {
       .join(", ");
   }
 
-  function placesSummary(item: MenuItem) {
-    if (item.locationIds.length === 0) return "все адреса";
-    return item.locationIds
-      .map((id) => locations.find((l) => l.id === id)?.name ?? id)
-      .join(", ");
-  }
-
   if (editing) {
     return (
       <MenuForm
         key={editing === "new" ? "new" : editing.id}
         initial={editing === "new" ? null : editing}
-        locations={locations}
         onCancel={() => setEditing(null)}
         onSaved={() => {
           reload();
@@ -417,7 +375,7 @@ export default function MenuAdmin() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-xl font-bold">Позиции меню</h2>
+        <h2 className="font-display text-xl font-semibold tracking-tight">Позиции меню</h2>
         <button onClick={() => setEditing("new")} className={btnPrimary}>
           + Добавить
         </button>
@@ -426,27 +384,27 @@ export default function MenuAdmin() {
       {error && <p className="mb-3 text-sm text-red-700">{error}</p>}
 
       {loading ? (
-        <p className="text-espresso/70">Загрузка…</p>
+        <p className="text-muted">Загрузка…</p>
       ) : items.length === 0 ? (
-        <p className="text-espresso/70">Позиций пока нет.</p>
+        <p className="text-muted">Позиций пока нет.</p>
       ) : (
         <ul className="space-y-2">
           {items.map((item) => (
             <li
               key={item.id}
-              className="flex flex-col gap-3 rounded-xl border border-latte/40 bg-white/60 p-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 rounded-xl border border-latte/60 bg-white p-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
             >
-              <div className="min-w-0 break-words">
+              <div className="min-w-0 wrap-break-word">
                 <p className="font-semibold">
                   {item.name}
                   {item.hidden && (
-                    <span className="ml-2 rounded-full bg-latte/40 px-2 py-0.5 text-xs">
+                    <span className="ml-2 rounded-full bg-mist px-2 py-0.5 text-xs">
                       скрыто
                     </span>
                   )}
                 </p>
-                <p className="text-sm text-espresso/70">
-                  {item.category} · {sizesSummary(item)} · {placesSummary(item)}
+                <p className="text-sm text-muted">
+                  {item.category} · {sizesSummary(item)}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
