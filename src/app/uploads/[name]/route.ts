@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { UPLOAD_DIR } from "@/lib/server/uploads";
 
+export const dynamic = 'force-static'
+
 export const runtime = "nodejs";
 
 export async function GET(
