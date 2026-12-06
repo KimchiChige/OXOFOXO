@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import type { Location } from "@/lib/locations";
 import { routeUrl } from "@/lib/yandex";
+import { withBase } from "@/lib/assetPath";
 
 export default function LocationCard({ loc }: { loc: Location }) {
   const [index, setIndex] = useState(0);
@@ -41,7 +42,7 @@ export default function LocationCard({ loc }: { loc: Location }) {
                   className="relative h-full w-full shrink-0 snap-center"
                 >
                   <Image
-                    src={src}
+                    src={withBase(src)}
                     alt={`${title}, фото ${i + 1}`}
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"

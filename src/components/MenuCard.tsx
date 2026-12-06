@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { MenuItem } from "@/lib/menu";
+import { withBase } from "@/lib/assetPath";
 
 function formatVolume(volume: string) {
   return volume ? `${volume.replace(".", ",")} л` : "";
@@ -19,7 +20,7 @@ export default function MenuCard({ item }: { item: MenuItem }) {
       <div className="relative aspect-4/5 overflow-hidden bg-mist">
         {item.image ? (
           <Image
-            src={item.image}
+            src={withBase(item.image)}
             alt={item.name}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"

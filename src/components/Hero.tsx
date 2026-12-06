@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
+import { withBase } from "@/lib/assetPath";
 
 /* ───────────── НАСТРОЙКИ ГЛАВНОГО ЭКРАНА (меняй только здесь) ─────────────
    Фото положи в папку public/ и впиши имя файла в image.
@@ -53,7 +54,7 @@ export default function Hero() {
     >
       {/* Фото */}
       <Image
-        src={HERO.image}
+        src={withBase(HERO.image)}
         alt={HERO.alt}
         fill
         priority
