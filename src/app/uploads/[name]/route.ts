@@ -7,7 +7,8 @@ export const dynamic = 'force-static'
 export const runtime = "nodejs";
 
 export async function generateStaticParams() {
-  return []; // Возвращаем пустой массив, чтобы не генерировать конкретные страницы
+  // Генерируем одну "заглушку", чтобы удовлетворить требование Next.js
+  return [{ name: 'dummy.webp' }]; 
 }
 
 export async function GET(
