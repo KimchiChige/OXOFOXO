@@ -6,6 +6,10 @@ export const dynamic = 'force-static'
 
 export const runtime = "nodejs";
 
+export async function generateStaticParams() {
+  return []; // Возвращаем пустой массив, чтобы не генерировать конкретные страницы
+}
+
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ name: string }> },
